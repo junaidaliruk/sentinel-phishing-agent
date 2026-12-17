@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-17T05:10:13.824Z",
+  "accuracy": 1,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "results": [
+    {
+      "name": "payroll lookalike",
+      "expected": "phishing",
+      "actual": "phishing",
+      "confidence": 95,
+      "evidenceCount": 10,
+      "correct": true
+    },
+    {
+      "name": "spoofed bank with punycode",
+      "expected": "phishing",
+      "actual": "phishing",
+      "confidence": 85,
+      "evidenceCount": 4,
+      "correct": true
+    },
+    {
+      "name": "bare credential URL",
+      "expected": "suspicious",
+      "actual": "suspicious",
+      "confidence": 48,
+      "evidenceCount": 3,
+      "correct": true
+    },
+    {
+      "name": "plain note",
+      "expected": "unknown",
+      "actual": "unknown",
+      "confidence": 42,
+      "evidenceCount": 2,
+      "correct": true
+    },
+    {
+      "name": "authenticated legitimate mail",
+      "expected": "unknown",
+      "actual": "unknown",
+      "confidence": 20,
+      "evidenceCount": 1,
+      "correct": true
+    }
+  ]
+}
