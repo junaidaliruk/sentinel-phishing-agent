@@ -50,10 +50,24 @@ const CONFUSABLES: Record<string, string> = Object.fromEntries(
   ]),
 );
 
+const MULTI_PART_SUFFIXES = [
+  "co.uk",
+  "org.uk",
+  "com.au",
+  "co.in",
+  "com.br",
+  "co.jp",
+];
+
 export function normalizeHost(host: string): string {
   let normalized = "";
   for (const char of host.toLowerCase()) {
     normalized += CONFUSABLES[char] ?? char;
   }
   return normalized.replace(/[^a-z0-9]/g, "");
+}
+
+export function matchesBrand(host: string): string | null {
+  const normalized = normalizeHost(host);
+  return BRAND_KEYWORDS.find((brand) => normalized.includes(brand)) ?? null;
 }
