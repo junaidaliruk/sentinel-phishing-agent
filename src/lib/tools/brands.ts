@@ -42,3 +42,18 @@ const CONFUSABLE_CODES: [number, string][] = [
   [0x03bf, "o"],
   [0x03c1, "p"],
 ];
+
+const CONFUSABLES: Record<string, string> = Object.fromEntries(
+  CONFUSABLE_CODES.map(([code, replacement]) => [
+    String.fromCharCode(code),
+    replacement,
+  ]),
+);
+
+export function normalizeHost(host: string): string {
+  let normalized = "";
+  for (const char of host.toLowerCase()) {
+    normalized += CONFUSABLES[char] ?? char;
+  }
+  return normalized.replace(/[^a-z0-9]/g, "");
+}
