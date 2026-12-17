@@ -97,15 +97,17 @@ export async function POST(request: Request) {
     severity: "info",
   };
 
+  const allEvidence = [...evidence, agentEvidence];
+
   const report: InvestigationReport = {
     id: crypto.randomUUID(),
     inputType,
     verdict: outcome.verdict,
     confidence: outcome.confidence,
-    summary: `${evidence.length} tool signals collected (${high} high, ${medium} medium), fused by a reasoning agent.`,
+    summary: `${allEvidence.length} signals collected (${high} high, ${medium} medium), fused by a reasoning agent.`,
     explanation: outcome.explanation,
     recommendedAction: recommendedAction(outcome.verdict),
-    evidence: [...evidence, agentEvidence],
+    evidence: allEvidence,
     createdAt: new Date().toISOString(),
     mode: "live",
   };
