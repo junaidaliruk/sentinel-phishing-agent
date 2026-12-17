@@ -1,3 +1,4 @@
+import { writeFileSync } from "node:fs";
 import { POST } from "../src/app/api/investigate/route";
 import type { InvestigationReport, Verdict } from "../src/lib/types";
 
@@ -123,7 +124,7 @@ console.log(
   `precision=${(precision * 100).toFixed(1)}% recall=${(recall * 100).toFixed(1)}% f1=${(f1 * 100).toFixed(1)}%`,
 );
 
-await Bun.write(
+writeFileSync(
   "eval-results.json",
   JSON.stringify(
     {
